@@ -53,15 +53,12 @@ export const CitySearch = ({ label, value, onChange, placeholder }: CitySearchPr
       }
     };
     document.addEventListener('mousedown', handleClick); 
-    document.addEventListener('touchstart', handleClick); 
     return () => {
         document.removeEventListener('mousedown', handleClick);
-        document.removeEventListener('touchstart', handleClick);
     };
   }, []);
 
   return (
-    // CHANGE/FIX: Dynamic z-index. When open, we lift this container above siblings (like the 'To' input)
     <div className={`flex flex-col gap-1 w-full relative ${isOpen ? 'z-30' : 'z-20'}`} ref={containerRef}>
       <label className="text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">{label}</label>
       <div className="relative bg-gray-50 rounded-lg border border-gray-200 focus-within:border-blue-500 focus-within:bg-white transition-colors">

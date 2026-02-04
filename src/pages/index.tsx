@@ -1,6 +1,6 @@
 import React, { useMemo, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FaArrowRight, FaPlane, FaInfoCircle, FaFilter } from 'react-icons/fa';
+import { FaArrowRight, FaPlane, FaInfoCircle, FaFilter, FaArrowsAltV } from 'react-icons/fa';
 import { FlightProvider, useFlight } from '@/context/FlightContext';
 import { FlightType } from '@/types';
 
@@ -16,15 +16,12 @@ import { FilterPanel, FilterContent } from '@/components/search/FilterPanel';
 import { PriceTrends } from '@/components/search/PriceTrends';
 import { FlightCard } from '@/components/search/FlightCard';
 
-// FIX: Moved Modal to be self-contained and use inset-x-0
 const MobileFilterModal = () => {
     const { isMobileFilterOpen, setIsMobileFilterOpen, filters, setFilters, allFlights } = useFlight();
     
-    // Lock body scroll
     useEffect(() => {
         if (isMobileFilterOpen) {
             document.body.style.overflow = 'hidden';
-            // Also lock touch move on body to prevent background scrolling on iOS
             document.body.style.position = 'fixed';
             document.body.style.width = '100%';
         } else {
@@ -55,8 +52,6 @@ const MobileFilterModal = () => {
                         animate={{ y: 0 }} 
                         exit={{ y: "100%" }}
                         transition={{ type: "spring", damping: 25, stiffness: 500 }}
-                        // FIX: Use inset-x-0 instead of w-full to guarantee viewport width snapping
-                        // FIX: Added max-h-[85vh] to ensure it fits vertically
                         className="fixed bottom-0 inset-x-0 h-[85vh] bg-white rounded-t-3xl z-50 p-6 md:hidden shadow-2xl overflow-hidden flex flex-col"
                     >
                          <div className="flex-1 overflow-hidden h-full flex flex-col">
@@ -101,7 +96,6 @@ const FlyWiseContent = () => {
           ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         `}</style>
         
-        {/* FIX: Render Modal here at root level, outside of padding/flex containers */}
         <MobileFilterModal />
 
         <Header />
@@ -144,10 +138,12 @@ const FlyWiseContent = () => {
                   
                   <button 
                     onClick={() => setSearchParams(p => ({...p, origin: p.destination, destination: p.origin}))}
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%-10px)] z-30 w-8 h-8 bg-white border border-gray-200 rounded-full shadow-md flex items-center justify-center text-blue-600 hover:bg-blue-50 transition-all duration-300 cursor-pointer hidden sm:flex hover:rotate-180"
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%-10px)] z-20 md:z-40  w-8 h-8 bg-white border border-gray-200 rounded-full shadow-md flex items-center justify-center text-blue-600 hover:bg-blue-50 transition-all duration-300 cursor-pointer flex hover:rotate-180"
                   >
-                    <FaArrowRight className="transform" size={12} />
+                    <FaArrowRight className="transform hidden sm:block" size={12} />
+                    <FaArrowsAltV className="transform block sm:hidden" size={12}/>
                   </button>
+
 
                   <CitySearch 
                     label="To" 
@@ -207,7 +203,6 @@ const FlyWiseContent = () => {
               <FilterPanel />
             </aside>
 
-            {/* FIX: Added overflow-hidden to main to constrain internal charts/lists */}
             <main className="flex-1 w-full max-w-full overflow-hidden">
               
               <div className="flex justify-between items-end mb-6">
